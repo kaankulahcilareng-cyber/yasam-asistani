@@ -1,0 +1,10 @@
+{
+  "name": "yasam-asistani",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kişisel yaşam asistanı (PWA). Derleme adımı yoktur; package.json yalnızca testleri çalıştırmak içindir.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
