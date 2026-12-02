@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Yaşam Asistanı</title>
+  <meta name="description" content="Görevler, takvim, notlar ve programlar tek yerde. Çevrimdışı çalışır, veriler telefonda kalır.">
+  <meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="ust" id="ust"></header>
+  <main id="icerik"></main>
+
+  <div class="bildirimler" id="bildirimler" aria-live="polite"></div>
+
+  <footer class="hizli">
+    <form id="hizli-form" autocomplete="off">
+      <input type="text" id="hizli-girdi" placeholder="Hızlı ekle: “cuma 17 topluluk toplantısı”" enterkeyhint="send" aria-label="Hızlı giriş">
+      <button type="button" class="yuvarlak" id="mikrofon" aria-label="Sesli giriş">🎤</button>
+      <button type="button" class="yuvarlak" id="kamera" aria-label="Fotoğraf ekle">📷</button>
+      <button type="submit" class="yuvarlak ana" aria-label="Ekle">➤</button>
+    </form>
+    <input type="file" id="kamera-girdi" accept="image/*" capture="environment" class="gizli">
+  </footer>
+
+  <noscript>Bu uygulama JavaScript gerektirir.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

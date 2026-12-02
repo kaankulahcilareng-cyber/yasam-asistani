@@ -121,3 +121,14 @@ test('Google Takvim bağlantısı', () => {
   assert.match(p, /recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DMO%2CWE/);
   assert.match(p, /dates=20261202T090000/);
 });
+
+import { suankiDers } from '../js/analiz.js';
+test('o saatteki ders programdan bulunur', () => {
+  const d = veri({
+    dersler: [{ id: 'd1', ad: 'Statik' }],
+    programlar: [{ id: 'p1', tur: 'ders', baslik: 'Statik', dersId: 'd1', gunler: [2], baslangic: '09:30', bitis: '11:20' }],
+  });
+  assert.equal(suankiDers(d, SIMDI).id, 'd1');                         // Çarşamba 10:00
+  assert.equal(suankiDers(d, new Date(2026, 11, 2, 13, 0)), null);     // ders bitti
+  assert.equal(suankiDers(d, new Date(2026, 11, 3, 10, 0)), null);     // Perşembe
+});

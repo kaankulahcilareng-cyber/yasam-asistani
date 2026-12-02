@@ -86,3 +86,17 @@ export function kalanMetni(gun) {
   if (gun === 1) return 'yarın';
   return `${gun} gün`;
 }
+
+// Kayıt zaman damgaları (ISO, UTC) yerel güne/saate çevrilir.
+// Gece yarısına yakın kayıtların yanlış güne düşmemesi için gereklidir.
+export function yerelGun(zaman) {
+  if (!zaman) return null;
+  if (zaman.length === 10) return zaman;
+  return isoGun(new Date(zaman));
+}
+
+export function yerelSaat(zaman) {
+  if (!zaman || zaman.length === 10) return '';
+  const d = new Date(zaman);
+  return `${iki(d.getHours())}:${iki(d.getMinutes())}`;
+}

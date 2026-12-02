@@ -1,7 +1,7 @@
 // ANALİZ: risk, çakışma, aciliyet sıralaması, ihmal edilen alanlar ve
 // günlük yoğunluk hesapları. Bu dosyadaki fonksiyonlar saf fonksiyonlardır
 // (veriyi değiştirmez); bu sayede otomatik testlerle denetlenir.
-import { gunFarki, haftaGunu, dakika, gunEkle, isoGun, tarihMetni, kalanMetni } from './tarih.js';
+import { gunFarki, haftaGunu, dakika, gunEkle, isoGun, tarihMetni, kalanMetni, yerelGun } from './tarih.js';
 import { RISK, BAYAT_GOREV_GUN, BAYAT_KATEGORI_GUN, YEDEK_HATIRLATMA_GUN, VARSAYILAN_SURE_DK, GOREV_KATEGORILERI, katAd } from './sabitler.js';
 
 // ---------------- Risk ----------------
@@ -17,7 +17,7 @@ export function gorevRisk(g, bugun) {
   r.gunKalan = gunKalan;
   const kalan = 100 - ilerleme;
   // Geçen zamanın toplam süreye oranı (ilerleme çubuğunun yanındaki zaman çubuğu)
-  const bas = g.olusturma ? g.olusturma.slice(0, 10) : bugun;
+  const bas = g.olusturma ? yerelGun(g.olusturma) : bugun;
   const toplam = Math.max(1, gunFarki(bas, g.teslim));
   const gecen = Math.max(0, gunFarki(bas, bugun));
   r.zamanOrani = Math.max(0, Math.min(100, Math.round((gecen / toplam) * 100)));
@@ -126,7 +126,7 @@ export function riskliGorevGunUyarilari(tarih, d, bugun, sonGun = 2) {
 export function bayatGorevler(d, simdi, gunSiniri = BAYAT_GOREV_GUN) {
   const bugun = isoGun(simdi);
   return d.gorevler.filter((g) => !g.tamamlandi && (g.ilerleme || 0) < 100 &&
-    gunFarki((g.guncelleme || g.olusturma || bugun).slice(0, 10), bugun) >= gunSiniri);
+    gunFarki(yerelGun(g.guncelleme || g.olusturma || bugun), bugun) >= gunSiniri);
 }
 
 export function bayatKategoriler(d, simdi, gunSiniri = BAYAT_KATEGORI_GUN) {
@@ -135,7 +135,7 @@ export function bayatKategoriler(d, simdi, gunSiniri = BAYAT_KATEGORI_GUN) {
   for (const k of GOREV_KATEGORILERI) {
     const acik = d.gorevler.filter((g) => g.kategori === k && !g.tamamlandi);
     if (!acik.length) continue;
-    const son = acik.map((g) => (g.guncelleme || g.olusturma || '').slice(0, 10)).sort().pop();
+    const son = acik.map((g) => yerelGun(g.guncelleme || g.olusturma) || '').sort().pop();
     const fark = son ? gunFarki(son, bugun) : 0;
     if (fark >= gunSiniri) sonuc.push({ kategori: k, gun: fark, adet: acik.length });
   }
@@ -147,7 +147,7 @@ export function yedekGerekli(d, simdi, gunSiniri = YEDEK_HATIRLATMA_GUN) {
   if (!veriVar) return null;
   const referans = d.ayarlar.sonYedek || d.ayarlar.ilkKullanim;
   if (!referans) return null;
-  const gun = gunFarki(referans.slice(0, 10), isoGun(simdi));
+  const gun = gunFarki(yerelGun(referans), isoGun(simdi));
   if (gun < gunSiniri) return null;
   return d.ayarlar.sonYedek ? `${gun} gündür yedek almadın.` : 'Henüz hiç yedek almadın.';
 }
@@ -210,7 +210,7 @@ export function uyarilar(d, simdi) {
     }
   }
   for (const g of bayatGorevler(d, simdi)) {
-    const gun = gunFarki((g.guncelleme || g.olusturma).slice(0, 10), bugun);
+    const gun = gunFarki(yerelGun(g.guncelleme || g.olusturma), bugun);
     liste.push({ tur: 'ihmal', onem: 1, mesaj: `"${g.baslik}" ${gun} gündür güncellenmedi.`, gorevId: g.id });
   }
   for (const k of bayatKategoriler(d, simdi)) {
@@ -229,3 +229,21 @@ export function yaklasanTeslimler(d, bugun, gun = 7) {
 }
 
 export { kalanMetni };
+
+// ---------------- Şu anki ders ----------------
+// Ders programına göre şu an (±10 dk) hangi derste olunduğunu bulur.
+// Notlar ve fotoğraflar bu derse otomatik bağlanmak üzere önerilir.
+export function suankiDers(d, simdi, tolerans = 10) {
+  const w = haftaGunu(simdi);
+  const dk = simdi.getHours() * 60 + simdi.getMinutes();
+  for (const p of d.programlar) {
+    if (p.tur !== 'ders' || !p.gunler || !p.gunler.includes(w) || !p.baslangic) continue;
+    const b = dakika(p.baslangic) - tolerans;
+    const s = (p.bitis ? dakika(p.bitis) : dakika(p.baslangic) + VARSAYILAN_SURE_DK) + tolerans;
+    if (dk >= b && dk <= s) {
+      return d.dersler.find((x) => x.id === p.dersId) ||
+        d.dersler.find((x) => x.ad.toLocaleLowerCase('tr-TR') === p.baslik.toLocaleLowerCase('tr-TR')) || null;
+    }
+  }
+  return null;
+}
