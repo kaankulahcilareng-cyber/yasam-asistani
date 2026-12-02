@@ -2,7 +2,7 @@
 import { h, bildir, onayIste } from './dom.js';
 import {
   durum, yedekOlustur, yedekAlindi, yedekDosyaAdi, yedekYukle, sil, ekle as veriEkle, dersBulVeyaOlustur,
-  projeBulVeyaOlustur, _sifirla, kaydet,
+  projeBulVeyaOlustur, _sifirla, kaydet, tumFotolariSil,
 } from '../veri.js';
 import { tarihMetni, isoGun, gunFarki, yerelGun } from '../tarih.js';
 import { KATEGORILER, katRenk } from '../sabitler.js';
@@ -125,7 +125,7 @@ export function ayarlarEkrani() {
         if (!onayIste('TÜM veriler silinsin mi? Bu işlem geri alınamaz. Önce yedek almanı öneririm.')) return;
         if (!onayIste('Emin misin? Tüm görev, plan, program ve notlar silinecek.')) return;
         _sifirla(); kaydet();
-        try { indexedDB.deleteDatabase('yasamAsistani'); } catch { /* yok say */ }
+        tumFotolariSil().catch(() => {});
         bildir('Tüm veriler silindi.');
       },
     }, '🗑️ Tüm verileri sil')));

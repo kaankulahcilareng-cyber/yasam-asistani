@@ -171,6 +171,8 @@ function fotolariTemizleVeYaz(liste) {
   return islem('readwrite', (st) => { st.clear(); for (const f of liste) st.put(f); });
 }
 
+export function tumFotolariSil() { return fotolariTemizleVeYaz([]); }
+
 // ---------------- Yedekleme ----------------
 export async function yedekOlustur() {
   let fotolar = [];

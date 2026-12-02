@@ -112,7 +112,7 @@ function kaydet(r) {
     const n = ekle('notlar', { metin: r.metin || r.ham, gun: isoGun(new Date()), dersId: dersId || null, projeId: r.projeId || null, gorevId: null, fotoIdler: [] });
     const ders = bul('dersler', dersId);
     const eylemler = [];
-    if (onerildi) eylemler.push({ ad: 'Bağlama', f: () => { guncelle('notlar', n.id, { dersId: null }, { gecmis: false }); bildir('Ders bağlantısı kaldırıldı'); } });
+    if (onerildi) eylemler.push({ ad: 'Dersten çıkar', f: () => { guncelle('notlar', n.id, { dersId: null }, { gecmis: false }); bildir('Ders bağlantısı kaldırıldı'); } });
     eylemler.push(geriAlEylemi);
     bildir(`✓ Not kaydedildi${ders ? ' · 🎓 ' + ders.ad : ''}`, { eylemler, sure: 5000 });
   }
