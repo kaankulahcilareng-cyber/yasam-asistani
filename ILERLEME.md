@@ -16,8 +16,8 @@
 - `npm test`: 70 otomatik test (54'ü kalıp tanıma örnek cümlesi), hepsi geçiyor.
 - Tarayıcı testleri (telefon boyutu 390×844 ve 360×740, açık/karanlık tema): tüm ekranlar, hızlı giriş ve onay, fotoğraf + yazı tanıma entegrasyonu, yedek al/sil/geri yükle, çevrimdışı açılış. Konsol hatası yok, yatay taşma yok.
 
-## GitHub'a gönderme notu
-Geliştirme sırasında `git push` GitHub tarafından HTTP 403 ile reddedildi ("Claude doesn't have GitHub access to this repository"). Bütün çalışma `claude/wonderful-rubin-sl2cwq` dalında commit'lendi. Gönderim başarısız kaldıysa: claude.ai ayarlarından GitHub bağlantısını yenileyip (Claude GitHub uygulamasının bu depoya erişimi olmalı) bu oturuma "kaldığın yerden devam et, push et" demen yeterli.
+## GitHub'a gönderme
+İlk denemelerde yetki hatası (403) alındı; GitHub erişimi yenilendikten sonra bütün commit'ler `claude/wonderful-rubin-sl2cwq` dalına gönderildi. Sıradaki adım: KURULUM.md'deki gibi dalı `main`'e birleştirip GitHub Pages'i açmak.
 
 ## Kaldığın yerden devam etmek için
 Yapılacak zorunlu iş kalmadı. İleride eklenebilecekler (öneri):

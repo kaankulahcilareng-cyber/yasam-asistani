@@ -73,7 +73,6 @@ gerçekçi bulunmayan noktalar ve eksik kalan özellikler yer alır.
 | Gerçek Tesseract.js ile yazı tanıma | Geliştirme ortamının ağı jsDelivr'e erişime izin vermediği için gerçek kütüphaneyle denenemedi. Entegrasyon kodu (yükleme, ilerleme mesajı, metni nota ekleme) sahte bir Tesseract ile otomatik olarak test edildi. Telefonda ilk denemede internet açık olmalı. |
 | Gerçek mikrofonla sesli giriş | Test ortamında mikrofon yok. Kod Chrome'un standart `webkitSpeechRecognition` API'sini `tr-TR` diliyle kullanıyor; tanınan metin yazılı girişle aynı yoldan geçtiği için kalıp tanıma testleri bu yolu da kapsıyor. |
 | Android'de "ana ekrana ekle" | Telefon olmadığı için denenemedi; manifest, simgeler (192/512 px, maskable) ve servis çalışanı Chrome'un kurulabilirlik koşullarına göre hazırlandı ve çevrimdışı açılış masaüstü Chromium'da test edildi. |
-| GitHub'a gönderme (push) | Geliştirme sırasında GitHub, bu oturumun depoya yazmasına izin vermedi (HTTP 403 — Claude GitHub uygulamasının depoya erişimi yok). Commit'ler yerelde hazır; ayrıntı ILERLEME.md'de. |
 
 ## 8. Testler
 
