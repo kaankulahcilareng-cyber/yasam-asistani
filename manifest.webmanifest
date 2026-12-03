@@ -1,0 +1,23 @@
+{
+  "name": "Yaşam Asistanı",
+  "short_name": "Asistan",
+  "description": "Görevler, takvim, notlar ve programlar tek yerde.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F3EE",
+  "theme_color": "#F5F3EE",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Bugün", "url": "./#/bugun" },
+    { "name": "Görevler", "url": "./#/gorevler" },
+    { "name": "Notlar", "url": "./#/notlar" }
+  ]
+}
